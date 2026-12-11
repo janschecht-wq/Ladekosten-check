@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Ladekosten-Rechner</title>
+  <style>
+    :root{color-scheme:light;--bg:#f5f5f7;--card:rgba(255,255,255,.82);--surface:#fff;--surface-soft:#f7f7f9;--input-border:#dedee3;--label:#444;--footer:#8a8a90;--ink:#1d1d1f;--muted:#6e6e73;--line:#e7e7eb;--blue:#007aff;--green:#16834a;--red:#c43d3d;--shadow:0 12px 40px rgba(0,0,0,.055)}
+    *{box-sizing:border-box}body{min-height:100vh;margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em;transition:background-color .22s ease,color .22s ease}
+    .wrap{max-width:1060px;margin:auto;padding:62px 24px 48px}.topbar{display:flex;justify-content:flex-end;margin-bottom:20px}.theme-toggle{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--input-border);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:550;cursor:pointer;transition:.18s}.theme-toggle:hover{background:var(--surface);box-shadow:0 3px 12px rgba(0,0,0,.07)}.theme-icon{font-size:15px;line-height:1} .eyebrow{font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin:0 0 12px}h1{font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.055em;margin:0;font-weight:720}.intro{font-size:17px;color:var(--muted);max-width:650px;margin:16px 0 34px}
+    .layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}.card{background:var(--card);border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(16px);transition:background-color .22s ease,border-color .22s ease}h2{font-size:18px;letter-spacing:-.025em;margin:0 0 20px}.section{padding:0 0 21px;margin-bottom:21px;border-bottom:1px solid var(--line)}.section:last-child{padding:0;margin:0;border:0}.section-title{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:650;margin-bottom:13px}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:flex;justify-content:space-between;align-items:baseline;color:var(--label);font-size:13px;margin:0 0 7px}.unit{color:var(--muted);font-size:11px}.input{position:relative}.input input{width:100%;height:46px;border:1px solid var(--input-border);border-radius:12px;padding:0 42px 0 13px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;outline:none;transition:.18s}.input input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,122,255,.13)}.suffix{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;pointer-events:none}.hint{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.45}
+    .result{position:sticky;top:20px;background:var(--surface)}.result-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.tag{border-radius:999px;background:#eef6f0;color:var(--green);font-size:12px;font-weight:650;padding:7px 10px;white-space:nowrap}.tag.bad{background:#fff0ef;color:var(--red)}.big{font-size:clamp(42px,6vw,64px);font-weight:720;letter-spacing:-.065em;line-height:1;margin:24px 0 5px}.big small{font-size:23px;letter-spacing:-.03em}.result-caption{color:var(--muted);margin:0 0 24px}.bar{height:9px;display:flex;overflow:hidden;border-radius:99px;background:var(--line);margin:10px 0 22px}.bar span{display:block;height:100%;transition:width .25s}.bar .base{background:#aeb3bc}.bar .detour{background:var(--blue)}.legend{display:grid;grid-template-columns:1fr 1fr;gap:12px}.legend-item{padding:13px;background:var(--surface-soft);border-radius:14px;transition:background-color .22s ease}.legend-label{font-size:12px;color:var(--muted)}.legend-value{font-size:20px;font-weight:650;letter-spacing:-.035em;margin-top:3px}.rows{border-top:1px solid var(--line);margin-top:20px;padding-top:10px}.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:13px}.row span:first-child{color:var(--muted)}.row strong{font-weight:600;text-align:right}.note{font-size:12px;color:var(--muted);margin:17px 0 0;line-height:1.5}.footer{text-align:center;color:var(--footer);font-size:12px;margin-top:22px}
+    body.dark{color-scheme:dark;--bg:#101012;--card:#1c1c1f;--surface:#1c1c1f;--surface-soft:#252528;--input-border:#414146;--label:#d1d1d6;--footer:#85858b;--ink:#f5f5f7;--muted:#a1a1a6;--line:#39393d;--blue:#2997ff;--green:#55c782;--red:#ff6961;--shadow:0 12px 40px rgba(0,0,0,.24)}body.dark .card{border-color:#333337}body.dark .theme-toggle:hover{background:#303035}body.dark .bar .base{background:#64646b}body.dark .tag{background:#183625}body.dark .tag.bad{background:#402322}
+    @media(max-width:760px){.wrap{padding:38px 16px}.topbar{margin-bottom:18px}.layout{grid-template-columns:1fr;gap:14px}.result{position:static;grid-row:1}.card{padding:20px;border-radius:20px}.intro{font-size:16px;margin-bottom:24px}.big{margin-top:19px}}
+    @media(max-width:390px){.fields{gap:10px}.input input{padding-left:10px;font-size:15px}.field label{font-size:12px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar"><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span class="theme-icon" id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel">Darkmode</span></button></div>
+    <p class="eyebrow">Einfach vergleichen</p>
+    <h1>Lohnt sich der<br>Umweg zum Laden?</h1>
+    <p class="intro">Vergleiche den günstigeren Ladetarif mit den zusätzlichen Kosten für Strecke und Zeit. Passe die Werte an deine Fahrt an.</p>
+    <div class="layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title">Deine Fahrt</h2>
+        <div class="section">
+          <div class="section-title">Laden</div>
+          <div class="fields">
+            <div class="field"><label for="energy">Lademenge <span class="unit">kWh</span></label><div class="input"><input id="energy" type="number" min="0" step="1" value="40"><span class="suffix">kWh</span></div></div>
+            <div class="field"><label for="regular">Preis ohne Umweg <span class="unit">€/kWh</span></label><div class="input"><input id="regular" type="number" min="0" step="0.01" value="0.47"><span class="suffix">€</span></div></div>
+            <div class="field"><label for="cheap">Günstiger Tarif <span class="unit">€/kWh</span></label><div class="input"><input id="cheap" type="number" min="0" step="0.01" value="0.39"><span class="suffix">€</span></div></div>
+            <div class="field"><label for="detour">Zusatzstrecke <span class="unit">einfache Strecke</span></label><div class="input"><input id="detour" type="number" min="0" step="1" value="18"><span class="suffix">km</span></div></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">Fahrzeugverbrauch</div>
+          <div class="fields">
+            <div class="field"><label for="consumption">Verbrauch <span class="unit">pro 100 km</span></label><div class="input"><input id="consumption" type="number" min="0" step="0.1" value="15"><span class="suffix">kWh</span></div></div>
+          </div>
+          <p class="hint">Die Zusatzstrecke ist die einfache Entfernung zum Ladestandort. Der Rechner berücksichtigt automatisch Hin- und Rückfahrt. Der zusätzliche Stromverbrauch wird zum günstigeren Tarif gerechnet.</p>
+        </div>
+      </section>
+      <section class="card result" aria-live="polite" aria-labelledby="result-title">
+        <div class="result-head"><h2 id="result-title">Dein Ergebnis</h2><span class="tag" id="verdict">Der Umweg lohnt sich</span></div>
+        <div class="big" id="saving">—</div><p class="result-caption" id="caption">Ersparnis nach Abzug der Umwegkosten</p>
+        <div class="bar" aria-label="Kostenvergleich"><span class="base" id="basebar"></span><span class="detour" id="detourbar"></span></div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-label">Direkt laden</div><div class="legend-value" id="directTotal">—</div></div>
+          <div class="legend-item"><div class="legend-label">Mit Umweg</div><div class="legend-value" id="detourTotal">—</div></div>
+        </div>
+        <div class="rows">
+          <div class="row"><span>Preisvorteil beim Laden</span><strong id="priceAdv">—</strong></div>
+          <div class="row"><span>Zusatzstrom für die Strecke</span><strong id="extraEnergy">—</strong></div>
+          <div class="row"><span>Break-even Zusatzstrecke</span><strong id="breakEven">—</strong></div>
+        </div>
+        <p class="note">Rechnung: Ersparnis beim Ladestrom minus Strom für Hin- und Rückfahrt zum günstigeren Tarif. Mögliche Standgebühren sind nicht enthalten.</p>
+      </section>
+    </div>
+    <p class="footer">Deine Eingaben bleiben in diesem Browser und werden nicht übertragen.</p>
+  </main>
+  <script>
+    const ids=['energy','regular','cheap','detour','consumption'];
+    const el=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
+    const eur=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number.isFinite(n)?n:0);
+    const num=id=>Math.max(0,Number(el[id].value)||0);
+    function calculate(){
+      const energy=num('energy'), regular=num('regular'), cheap=num('cheap'), oneWayKm=num('detour'), consumption=num('consumption');
+      const km=oneWayKm*2;
+      const direct=energy*regular, savingAtCharger=energy*(regular-cheap), extraKwh=km*consumption/100, extraEnergyCost=extraKwh*cheap;
+      const detourTotal=energy*cheap+extraEnergyCost, net=direct-detourTotal;
+      const verdict=document.getElementById('verdict'), saving=document.getElementById('saving');
+      saving.innerHTML=`${net<0?'−':''}${eur(Math.abs(net))}<small>${net>=0?' gespart':' Mehrkosten'}</small>`;
+      document.getElementById('caption').textContent=net>=0?'Ersparnis nach Abzug der Umwegkosten':'Der Umweg kostet dich zusätzlich';
+      verdict.textContent=net>0.005?'Der Umweg lohnt sich':net<-.005?'Direkt laden ist günstiger':'Kostet dich ungefähr gleich viel';
+      verdict.className='tag'+(net<-.005?' bad':'');
+      document.getElementById('directTotal').textContent=eur(direct);
+      document.getElementById('detourTotal').textContent=eur(detourTotal);
+      document.getElementById('priceAdv').textContent=eur(savingAtCharger);
+      document.getElementById('extraEnergy').textContent=`${extraKwh.toLocaleString('de-DE',{maximumFractionDigits:1})} kWh · ${eur(extraEnergyCost)}`;
+      const perKm=consumption/100*cheap;
+      const kmLimit=perKm>0?savingAtCharger/perKm:Infinity;
+      document.getElementById('breakEven').textContent=kmLimit<0?'Kein Umweg lohnt sich':Number.isFinite(kmLimit)?`${kmLimit.toLocaleString('de-DE',{maximumFractionDigits:1})} km`:'Unbegrenzt*';
+      const max=Math.max(direct,detourTotal,1); document.getElementById('basebar').style.width=`${direct/max*100}%`;document.getElementById('detourbar').style.width=`${detourTotal/max*100}%`;
+    }
+    ids.forEach(id=>el[id].addEventListener('input',calculate));
+    const themeToggle=document.getElementById('themeToggle');
+    function setTheme(dark){document.body.classList.toggle('dark',dark);themeToggle.setAttribute('aria-pressed',String(dark));document.getElementById('themeLabel').textContent=dark?'Hellmodus':'Darkmode';document.getElementById('themeIcon').textContent=dark?'☀':'☾';}
+    let savedTheme=null;try{savedTheme=localStorage.getItem('ladekosten-theme')}catch{}
+    setTheme(savedTheme==='dark');
+    themeToggle.addEventListener('click',()=>{const dark=!document.body.classList.contains('dark');setTheme(dark);try{localStorage.setItem('ladekosten-theme',dark?'dark':'light')}catch{}});
+    calculate();
+  </script>
+</body>
+</html>
