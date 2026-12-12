@@ -522,6 +522,10 @@
                 </div>
                 <div class="rows">
                     <div class="row">
+                        <span>Kosten der Ladesitzung</span>
+                        <strong id="chargingCost">—</strong>
+                    </div>
+                    <div class="row">
                         <span>Preisvorteil beim Laden</span>
                         <strong id="priceAdv">—</strong>
                     </div>
@@ -556,9 +560,10 @@
         const km = oneWayKm * 2;
         const direct = energy * regular,
             savingAtCharger = energy * (regular - cheap),
+            chargingCost = energy * cheap,
             extraKwh = km * consumption / 100,
             extraEnergyCost = extraKwh * cheap;
-        const detourTotal = energy * cheap + extraEnergyCost,
+        const detourTotal = chargingCost + extraEnergyCost,
             net = direct - detourTotal;
         const verdict = document.getElementById('verdict'),
             saving = document.getElementById('saving');
@@ -569,6 +574,7 @@
         document.getElementById('directTotal').textContent = eur(direct);
         document.getElementById('detourTotal').textContent = eur(detourTotal);
         document.getElementById('priceAdv').textContent = eur(savingAtCharger);
+        document.getElementById('chargingCost').textContent = eur(chargingCost);
         document.getElementById('extraEnergy').textContent = `${extraKwh.toLocaleString('de-DE', {maximumFractionDigits: 1})} kWh · ${eur(extraEnergyCost)}`;
         const perKm = consumption / 100 * cheap;
         const kmLimit = perKm > 0 ? savingAtCharger / perKm : Infinity;
